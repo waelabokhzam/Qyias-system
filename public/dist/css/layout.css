@@ -1,0 +1,352 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f8;
+     width: 100%;
+    overflow-x: hidden;
+}
+
+.dashboard {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    flex-shrink: 0; /* مهم جداً */
+    background: #1e293b;
+    color: #fff;
+    transition: width 0.3s ease;
+    overflow: hidden;
+    padding: 10px 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+.w-icon {
+    font-weight: bold;
+    font-size: 18px;
+    color: #4facfe;
+    display: inline-block;
+    transition: 0.3s ease;
+    animation: glow 2s infinite ease-in-out;
+}
+
+@keyframes glow {
+    0% {
+        text-shadow: 0 0 5px rgba(79,172,254,0.4);
+        transform: scale(1);
+    }
+    50% {
+        text-shadow: 0 0 12px rgba(79,172,254,0.9);
+        transform: scale(1.1);
+    }
+    100% {
+        text-shadow: 0 0 5px rgba(79,172,254,0.4);
+        transform: scale(1);
+    }
+}
+.sidebar li {
+    padding: 10px 0;
+    cursor: pointer;
+}
+
+/* Sidebar hidden */
+.sidebar.closed {
+    width: 0;
+    padding: 0;
+}
+
+/* Sidebar menu */
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+/* Item */
+.sidebar-menu li {
+    margin-bottom: 6px;
+}
+
+/* Link */
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.25s ease;
+    text-transform: capitalize;
+}
+
+/* Hover */
+.sidebar-menu a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    transform: translateX(4px);
+}
+
+/* Active */
+.sidebar-menu li.active a {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* Icon */
+.sidebar-menu .icon {
+    width: 22px;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* Sidebar collapsed */
+.sidebar.closed .text {
+    display: none;
+}
+
+/* Main */
+.main {
+     flex: 1;
+    min-width: 0; /* ⭐ مهم جداً لحل المشكلة */
+    padding: 20px;
+    overflow-x: hidden;
+    transition: margin 0.3s ease;
+}
+.main .head{
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+.main h1{
+  text-align: center;
+  color: #3b82f6;
+}
+.main .add{
+    text-align: right;
+    text-decoration: none;
+    text-transform: capitalize;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    color: #fff;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+/* Toggle Button */
+.toggle-btn {
+    font-size: 22px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* Table */
+.table-container {
+    margin-top: 20px;
+     width: 100%;
+    overflow-x: auto;   /* السكروول هنا */
+}
+
+table {
+     width: max-content; /* يسمح للجدول أن يكون أعرض */
+    min-width: 100%;    /* لكن لا أصغر من main */
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #e2e8f0;
+}
+/* Cell */
+.action-cell {
+    min-width: 220px;
+    vertical-align: middle;
+}
+
+/* Actions layout */
+.action-cell {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Base button */
+.btn-action {
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+/* Variants */
+.btn-action.edit {
+    background: #3b82f6; /* blue */
+}
+
+.btn-action.owner {
+    background: #10b981; /* green */
+}
+.btn-action.view {
+    background: #1be908; /* green */
+}
+
+.btn-action.reviewer {
+    background: #6366f1; /* indigo */
+}
+
+/* Hover effect */
+.btn-action:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* Container */
+.form-container {
+    background: #f8fafc;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    max-width: 600px;
+    margin: 40px auto;
+}
+
+/* Heading */
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+/* Form group */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+/* Labels */
+.form-group label {
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #334155;
+}
+
+/* Inputs */
+.form-group input,.form-group select {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+/* Focus effect */
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* Button container */
+.form-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Submit button */
+.form-actions button {
+    background: #3b82f6;
+    color: #fff;
+    padding: 10px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Button hover */
+.form-actions button:hover {
+    background: #2563eb;
+    transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .form-container {
+        padding: 20px;
+        margin: 20px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .action-cell {
+        justify-content: flex-start;
+    }
+}
+
+/* Responsive Table */
+@media (max-width: 768px) {
+    /* table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    thead {
+        display: none;
+    } */
+
+    tr {
+        margin-bottom: 15px;
+        background: #fff;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    td {
+        text-align: right;
+        padding-right: 50%;
+        position: relative;
+    }
+
+    td::before {
+        content: attr(data-label);
+        position: absolute;
+        right: 10px;
+        font-weight: bold;
+    }
+}
